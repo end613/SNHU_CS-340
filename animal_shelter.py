@@ -1,39 +1,33 @@
-# Example Python Code to Insert a Document 
+"""MongoDB access for the animal shelter dashboard."""
 
-from pymongo import MongoClient 
-from bson.objectid import ObjectId 
+import os
+
+from bson.objectid import ObjectId
+from pymongo import MongoClient
 from pymongo.errors import PyMongoError
 
-class AnimalShelter(object):
-    """ CRUD operations for Animal collection in MongoDB """
 
-    def __init__(self, username="aacuser", password="snhu1234"):
-        # Initializing the MongoClient. This helps to access the MongoDB
-        # databases and collections. This is hard-wired to use the aac
-        # database, the animals collection, and the aac user.
-        #
-        # You must edit the password below for your environment.
-        #
-        # Connection Variables
-        #
-        USER = username
-        PASS = password
-        HOST = 'localhost'
-        PORT = 27017
-        DB = 'aac'
-        COL = 'animals'
-        #
-        # Initialize Connection
-        #
+class AnimalShelter:
+    """CRUD operations for the local animal shelter collection."""
+
+    def __init__(self, username=None, password=None):
+        """Use explicit credentials when supplied, otherwise read the environment."""
+        if username is None:
+            username = os.environ.get("AAC_MONGO_USERNAME")
+        if password is None:
+            password = os.environ.get("AAC_MONGO_PASSWORD")
+        if not username or not password:
+            raise ValueError(
+                "Set AAC_MONGO_USERNAME and AAC_MONGO_PASSWORD before starting Jupyter "
+                "or pass both credentials to AnimalShelter."
+            )
+
         self.client = MongoClient(
-            'mongodb://%s:%s@%s:%d/?authSource=admin' % (USER, PASS, HOST, PORT)
+            "localhost", 27017, username=username, password=password, authSource="admin"
         )
-        self.database = self.client[DB]
-        self.collection = self.database[COL] 
+        self.database = self.client["aac"]
+        self.collection = self.database["animals"]
 
-    # Create a method to return the next available record number for use in the create method
-            
-    # Complete this create method to implement the C in CRUD. 
     def create(self, data):
         if data is None or not isinstance(data, dict):
             return False
@@ -41,10 +35,8 @@ class AnimalShelter(object):
             result = self.collection.insert_one(data)
             return bool(result.acknowledged)
         except PyMongoError:
-            return False 
+            return False
 
-    # Create method to implement the R in CRUD.
-    
     def get_next_record_number(self, field_name='rec_num'):
         """Return next sequential record number."""
         try:
@@ -96,7 +88,7 @@ class AnimalShelter(object):
             return self.read({"_id": oid})
         except Exception:
             return []
-        
+
     def update(self, query, new_values):
         """Update documents matching query. Returns number modified."""
         if query is None or not isinstance(query, dict):
@@ -111,7 +103,6 @@ class AnimalShelter(object):
             return result.modified_count
         except PyMongoError:
             return 0
-
 
     def delete(self, query):
         """Delete documents matching query. Returns number deleted."""

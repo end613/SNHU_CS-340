@@ -1,7 +1,22 @@
-# SNHU_CS-340
-Client/Server Development
+# Search and rescue dashboard
 
-How do you write programs that are maintainable, readable, and adaptable?
+**Python · Dash · Plotly · MongoDB** &nbsp; | &nbsp; SNHU CS 340
+
+Which shelter dogs meet the criteria for a particular rescue team? Select water rescue, mountain and wilderness rescue, or disaster and tracking work to filter the shelter records by breed, age and sex. The chart shows the ten most common breeds in the filtered results. Select a row to see that animal on the map.
+
+- [Explore the dashboard notebook](ProjectTwoDashboard.ipynb) for the queries, table, chart and map callbacks.
+- [Read the database module](animal_shelter.py) for the PyMongo operations behind the dashboard.
+
+## Local setup
+
+1. Load the course shelter dataset into the `animals` collection of the local `aac` database. The map expects the original dataset’s column order. The dataset is separate from this repository.
+2. Use a Python environment with Jupyter, JupyterDash, Dash 2, dash-leaflet, Plotly, pandas and PyMongo. Keep the notebook and database module together.
+3. Set `AAC_MONGO_USERNAME` and `AAC_MONGO_PASSWORD` in the environment that launches Jupyter. The module connects to `localhost:27017` and authenticates against `admin`. Use a local account with read access to the collection for the dashboard.
+4. Run the notebook to start the dashboard on port 8051. The logo is optional.
+
+## Course reflection
+
+### How do you write programs that are maintainable, readable, and adaptable?
 
 I prioritize keeping things simple and organized. In my first project, I made a reusable tool that handles all the behind-the-scenes work with the database. This tool is like a helper that can create, read, update, and delete data, and it's written in Python. Instead of putting all the database code directly into the main application in my second project, I connected the different parts of the application to this separate helper tool. This way, everything is neat and easy to manage.
 
@@ -9,7 +24,7 @@ This change made the code a lot easier to work with and understand. By keeping t
 
 This approach made the application more flexible. We could easily use the same basic building blocks in a different project, like a web app, a mobile app, or even a tool that runs from the command line. Later on, we could add more features like tracking what's happening, checking that everything is working right, or even turning it into a smaller service that lots of other systems can use.
 
-How do I approach a problem as a computer scientist?
+### How do I approach a problem as a computer scientist?
 
 I start every data analysis challenge by trying to determine the needs of the client and breaking down the request into its smallest, most basic components. In this scenario, the client requested that I return the filtered animal data, filtered and interactive maps and to create dynamic filtering and linking through the use of a dashboard. After about a couple minutes of thought, the following ideas came to mind:
 - What data is required?
@@ -25,7 +40,7 @@ In the future, I would continue using this layered approach:
 - Use aggregation pipelines when computation belongs in the database layer.
 - Design dashboards or applications to consume clean, structured data.
 
-What do computer scientists do, and why does it matter?
+### What do computer scientists do, and why does it matter?
 
 We as Computer scientists try to make meaningful output from mundane input. The data at the small animal shelter in Treviso was never intended to be stored, it was meant to be used. Creating a program to aid a small animal shelter is a straightforward task, but making the data at the shelter meaningful to an organisation such as Grazioso Salvare is a much more complex task.
 
